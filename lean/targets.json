@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082847-700C-olairez-dihedral-permutohedron-affine-symmetries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, let $\\rho=(1,2,\\ldots,n)$ and let $D_{2n}$ act on $\\mathbb{R}^n$ by the permutation matrices in Equation (2) of Olairez's paper. Put\n$$\nQ_n=\\operatorname{conv}(D_{2n}\\rho),\\qquad\nc=\\frac{n+1}{2}(1,\\ldots,1).\n$$\nWrite $[k]_n$ for the representative of $k$ modulo $n$ in $\\{1,\\ldots,n\\}$, and define the paper's rotation and reflection vertices by\n$$\n(r_j)_i=[i+j-1]_n,\\qquad f_j=2c-r_j\n\\quad (1\\le i,j\\le n).\n$$\nDetermine the full group $G_n$ of real affine bijections of the affine span of $Q_n$ that carry $Q_n$ onto itself, with composition as the group operation.\n\nShow that $\\operatorname{aff}(Q_n)=H_n$, where\n$$\nH_n=\\left\\{x\\in\\mathbb{R}^n:\\sum_{i=1}^n x_i=\\frac{n(n+1)}2\\right\\},\n$$\nand that the following classification holds. There is a group isomorphism\n$$\nS_n\\times\\{1,-1\\}\\;\\cong\\; G_n\n$$\nsending $(\\sigma,\\varepsilon)$ to the affine symmetry $T_{\\sigma,\\varepsilon}$ given on the two vertex families by\n$$\n\\begin{aligned}\nT_{\\sigma,\\varepsilon}(r_j)&=c+\\varepsilon(r_{\\sigma(j)}-c),\\\\\nT_{\\sigma,\\varepsilon}(f_j)&=c+\\varepsilon(f_{\\sigma(j)}-c).\n\\end{aligned}\n$$\nHere $\\{1,-1\\}$ has multiplication as its group operation. Every symmetry fixes $c$, the element $(\\mathrm{id},-1)$ acts by $x\\mapsto 2c-x$, and $|G_n|=2n!$.",
+          "title": "Olairez Question 6.2 on the affine symmetries of the dihedral permutohedron",
+          "value": "The classification determines the entire affine symmetry group, extending the particular odd-$n$ symmetry in Theorem 5.1. The two vertex families are acted on by a common permutation and a single common sign, for both parities of $n$."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，取基点 $\\rho=(1,2,\\ldots,n)$，令二面体群 $D_{2n}$ 按 Olairez 论文公式 (2) 中的置换矩阵作用于 $\\mathbb{R}^n$。记\n$$\nQ_n=\\operatorname{conv}(D_{2n}\\rho),\\qquad\nc=\\frac{n+1}{2}(1,\\ldots,1).\n$$\n以 $[k]_n$ 表示整数 $k$ 模 $n$ 在 $\\{1,\\ldots,n\\}$ 中的代表元，按原文定义旋转顶点和反射顶点\n$$\n(r_j)_i=[i+j-1]_n,\\qquad f_j=2c-r_j\n\\quad (1\\le i,j\\le n).\n$$\n确定 $Q_n$ 的完整实仿射对称群 $G_n$，即其仿射包上将 $Q_n$ 映到自身的全部实仿射双射所构成的群，群运算为映射复合。\n\n证明 $\\operatorname{aff}(Q_n)=H_n$，其中\n$$\nH_n=\\left\\{x\\in\\mathbb{R}^n:\\sum_{i=1}^n x_i=\\frac{n(n+1)}2\\right\\},\n$$\n并证明如下分类成立。存在群同构\n$$\nS_n\\times\\{1,-1\\}\\;\\cong\\; G_n,\n$$\n将 $(\\sigma,\\varepsilon)$ 对应到仿射对称变换 $T_{\\sigma,\\varepsilon}$，其在两族顶点上的作用为\n$$\n\\begin{aligned}\nT_{\\sigma,\\varepsilon}(r_j)&=c+\\varepsilon(r_{\\sigma(j)}-c),\\\\\nT_{\\sigma,\\varepsilon}(f_j)&=c+\\varepsilon(f_{\\sigma(j)}-c).\n\\end{aligned}\n$$\n这里 $\\{1,-1\\}$ 的群运算是乘法。所有对称变换都固定 $c$，元素 $(\\mathrm{id},-1)$ 对应中心反射 $x\\mapsto 2c-x$，且 $|G_n|=2n!$。",
+          "title": "Olairez 问题 6.2：二面体置换多面体的完整仿射对称群",
+          "value": "该分类确定了完整仿射对称群，把原文定理 5.1 所给奇数情形的特定对称变换纳入统一描述。对于奇数和偶数 $n$，两族顶点均由同一个标号置换与一个共同符号作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Olairez"
+        ],
+        "locator": "§6, Question 6.2, printed and PDF p. 21: “What is the full group of affine symmetries for the dihedral permutohedron?” Definition 3.1 (p. 3), Equation (2) (p. 2), Equation (5) (p. 4), Proposition 3.1 (pp. 4–5), Proposition 3.2 (pp. 5–6), and Equation (7) (p. 6) fix the objects.",
+        "path": "README.md",
+        "prior_credit": "Colin Olairez states Question 6.2 among the unanswered future questions in §6. Theorem 5.1 establishes a particular unimodular affine symmetry for odd n. The cited fixed TrureTuring declarations source_coordinate_conjugacy, sourceStabilizerEquiv and result establish the classification for the literal standard-basepoint orbit for all n ≥ 3, including its group structure and action on the paper's labeled vertices. The fixed archive records Voskresenskii–Klyachko's odd-dimensional normalized del Pezzo model and D’Alì–Juhnke-Kubitzke–Koch's regular-matroid results as relevant antecedents for the normalized classification.",
+        "revision": "8a2167c77089c87669743145463daab03bf487ea",
+        "sha256": "8c0592cbbccdc86048af65cea515fc437bed558ca9ae3314c65dd6fcb435c8c6"
+      },
+      "state": "preparing",
+      "target_digest": "d7576c3799a0893e5abf642977139aa9f1e1d900ae4cfad96c4e937fcf7c8b87"
+    }
+  }
 }
