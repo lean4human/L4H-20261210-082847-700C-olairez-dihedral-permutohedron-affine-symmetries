@@ -24,6 +24,30 @@
           "value": "该分类确定了完整仿射对称群，把原文定理 5.1 所给奇数情形的特定对称变换纳入统一描述。对于奇数和偶数 $n$，两族顶点均由同一个标号置换与一个共同符号作用。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound includes n = 3 and the first even case n = 4. Both generator formulas remain valid when one of the constants reduces to zero modulo n. No parity hypothesis occurs in the target.",
+        "correspondence": {
+          "conclusion": "The affine span is the coordinate-sum hyperplane. The full setwise stabilizer is multiplicatively isomorphic to S_n × C₂ with the specified common permutation and sign on both vertex families. It fixes the center, realizes the central reflection and has order 2n!.",
+          "correspondence": "The target builds the original convex hull before passing to its affine span. It matches every source label with a one-based natural representative of ZMod n and realizes the full classification with a MulEquiv carrying the stated actions.",
+          "definitions": "Use the Eq. (2) generator matrices and their inverse-index action on the coordinate column (1,…,n). Definition 3.1 gives the hull, Eq. (5) the rotations, and Eq. (7) their paired antipodes about the Proposition 3.2 centroid.",
+          "hypotheses": "The parameter ranges over all natural n ≥ 3, with the standard basepoint and both parities. The maps are real affine bijections of the intrinsic affine hull.",
+          "reviewer": "site-review-8b6CFNuC9HZMXr5fxrAngQ2H7wfKIwQWS_Pb6ei7aNs",
+          "scope": "Question 6.2 asks the full group for the standard orbit hull. Questions 6.1, 6.3 and 6.4 concern Ehrhart data, changed basepoints and volume methods, respectively. The lattice condition belongs to the particular result in §5.",
+          "source_statement": "Colin Olairez asks “What is the full group of affine symmetries for the dihedral permutohedron?” in arXiv:2610.28672v2, §6, Question 6.2, printed and PDF p. 21."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its definitions use the cyclic residue type, real convex hulls, affine spaces, permutation and subgroup operations. The fixed TrureTuring classification is independent evidence used in the separate candidate solution.",
+        "domains": "The paper’s real coordinate space is ZMod n → ℝ after relabeling. The raw hull lies in this ambient space, and the group acts on points of the affine hyperplane as a real affine torsor.",
+        "evidence": {
+          "audit_sha256": "7065b6a649a7212241697faea044fe7fccea1008fee73a34aa9570b9b97194a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e34dc3aa7798abc2ae3d1417a9333d974b2e8a2039cb419450c0cb6a0ac6c38b"
+        },
+        "nonvacuity": "For every admissible n the generating subgroup contains the identity, so the orbit contains the basepoint. The label subtype has n elements, the sign subgroup contains both signs and the identity affine bijection stabilizes the hull.",
+        "preparer": "site-publication-8a2167c77089c87669743145463daab03bf487ea",
+        "reviewer": "site-review-8b6CFNuC9HZMXr5fxrAngQ2H7wfKIwQWS_Pb6ei7aNs",
+        "source_sha256": "8c0592cbbccdc86048af65cea515fc437bed558ca9ae3314c65dd6fcb435c8c6",
+        "target_digest": "d7576c3799a0893e5abf642977139aa9f1e1d900ae4cfad96c4e937fcf7c8b87"
+      },
       "source": {
         "authors": [
           "Colin Olairez"
@@ -34,7 +58,7 @@
         "revision": "8a2167c77089c87669743145463daab03bf487ea",
         "sha256": "8c0592cbbccdc86048af65cea515fc437bed558ca9ae3314c65dd6fcb435c8c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7576c3799a0893e5abf642977139aa9f1e1d900ae4cfad96c4e937fcf7c8b87"
     }
   }
