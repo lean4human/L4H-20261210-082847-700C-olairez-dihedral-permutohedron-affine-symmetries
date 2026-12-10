@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The dimension parameter is a natural number $n\\ge 3$, including both even and odd values.",
+      "id": "parameter",
+      "lean_fragment": "  ∀ (n : ℕ) (hn : 3 ≤ n),\n    letI : NeZero n := ⟨by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the residue indexing with $0$ representing the paper's label $n$, the two generators are the permutations $i\\mapsto 3-i$ and $i\\mapsto 2-i$ modulo $n$. The matrix action is $(g x)_i=x_{g^{-1}(i)}$. The basepoint has exactly the coordinates $1,2,\\ldots,n$.",
+      "id": "coordinate-action",
+      "lean_fragment": "noncomputable def olairezLabel {n : ℕ} (i : ZMod n) : ℕ := (i - 1).val + 1\n\nnoncomputable def OlairezLabels (n : ℕ) := {a : ℕ // 1 ≤ a ∧ a ≤ n}\n\nnoncomputable def olairezReflection {n : ℕ} (a : ZMod n) : Equiv.Perm (ZMod n) where\n  toFun i := a - i\n  invFun i := a - i\n  left_inv i := sub_sub_cancel a i\n  right_inv i := sub_sub_cancel a i\n\nnoncomputable def olairezS1 (n : ℕ) : Equiv.Perm (ZMod n) := olairezReflection 3\n\nnoncomputable def olairezS2 (n : ℕ) : Equiv.Perm (ZMod n) := olairezReflection 2\n\nnoncomputable def olairezGroup (n : ℕ) : Subgroup (Equiv.Perm (ZMod n)) :=\n  Subgroup.closure {olairezS1 n, olairezS2 n}\n\nnoncomputable def olairezAct {n : ℕ} (g : Equiv.Perm (ZMod n))\n    (x : OlairezCoordinates n) : OlairezCoordinates n :=\n  fun i => x (g.symm i)\n\nnoncomputable def olairezRho (n : ℕ) : OlairezCoordinates n :=\n  fun i => olairezLabel i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 3$, let $\\rho=(1,2,\\ldots,n)$ and let $D_{2n}$ act on $\\mathbb{R}^n$ by the permutation matrices in Equation (2) of Olairez's paper. Put\n$$\nQ_n=\\operatorname{conv}(D_{2n}\\rho),\\qquad\nc=\\frac{n+1}{2}(1,\\ldots,1).\n$$",
+      "id": "source-hull",
+      "lean_fragment": "noncomputable def olairezOrbit (n : ℕ) : Set (OlairezCoordinates n) :=\n  {x | ∃ g ∈ olairezGroup n, olairezAct g (olairezRho n) = x}\n\nnoncomputable def olairezQ (n : ℕ) : Set (OlairezCoordinates n) :=\n  convexHull ℝ (olairezOrbit n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[k]_n$ for the representative of $k$ modulo $n$ in $\\{1,\\ldots,n\\}$, and define the paper's rotation and reflection vertices by\n$$\n(r_j)_i=[i+j-1]_n,\\qquad f_j=2c-r_j\n\\quad (1\\le i,j\\le n).\n$$",
+      "id": "literal-vertex-labels",
+      "lean_fragment": "noncomputable def olairezCenter (n : ℕ) : OlairezCoordinates n :=\n  fun _ => ((n : ℝ) + 1) / 2\n\nnoncomputable def olairezR {n : ℕ} (j : ZMod n) : OlairezCoordinates n :=\n  fun i => olairezRho n (i + j - 1)\n\nnoncomputable def olairezF {n : ℕ} (j : ZMod n) : OlairezCoordinates n :=\n  fun i => (n : ℝ) + 1 - olairezR j i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the full group $G_n$ of real affine bijections of the affine span of $Q_n$ that carry $Q_n$ onto itself, with composition as the group operation.",
+      "id": "intrinsic-stabilizer",
+      "lean_fragment": "noncomputable def olairezHull (n : ℕ) [NeZero n] : Set (olairezPlane n) :=\n  (olairezPlane n).subtype ⁻¹' olairezQ n\n\n/-- Real affine bijections preserving the indicated subset, with composition. -/\nnoncomputable def olairezStabilizer {P V : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P]\n    (s : Set P) : Subgroup (P ≃ᵃ[ℝ] P) where\n  carrier := {f | f '' s = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $\\operatorname{aff}(Q_n)=H_n$, where\n$$\nH_n=\\left\\{x\\in\\mathbb{R}^n:\\sum_{i=1}^n x_i=\\frac{n(n+1)}2\\right\\},\n$$",
+      "id": "affine-hyperplane",
+      "lean_fragment": "    affineSpan ℝ (olairezQ n) = olairezPlane n ∧\n    (∀ x : OlairezCoordinates n,\n      x ∈ olairezPlane n ↔ ∑ i, x i = (n : ℝ) * ((n : ℝ) + 1) / 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that the following classification holds. There is a group isomorphism\n$$\nS_n\\times\\{1,-1\\}\\;\\cong\\; G_n\n$$",
+      "id": "full-product-classification",
+      "lean_fragment": "    (∃ E : (Equiv.Perm (OlairezLabels n) × OlairezSigns) ≃*\n        olairezStabilizer (olairezHull n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sending $(\\sigma,\\varepsilon)$ to the affine symmetry $T_{\\sigma,\\varepsilon}$ given on the two vertex families by\n$$\n\\begin{aligned}\nT_{\\sigma,\\varepsilon}(r_j)&=c+\\varepsilon(r_{\\sigma(j)}-c),\\\\\nT_{\\sigma,\\varepsilon}(f_j)&=c+\\varepsilon(f_{\\sigma(j)}-c).\n\\end{aligned}\n$$",
+      "id": "action-on-both-families",
+      "lean_fragment": "      (∀ (g : Equiv.Perm (OlairezLabels n) × OlairezSigns) (a : OlairezLabels n),\n        ∃ x y : olairezPlane n,\n          x.val = olairezR (a.val : ZMod n) ∧\n          y.val = olairezF (a.val : ZMod n) ∧\n          ((E g).val x).val = olairezCenter n +\n            olairezSignScalar g.2 • (olairezR ((g.1 a).val : ZMod n) - olairezCenter n) ∧\n          ((E g).val y).val = olairezCenter n +\n            olairezSignScalar g.2 • (olairezF ((g.1 a).val : ZMod n) - olairezCenter n)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every symmetry fixes $c$",
+      "id": "fixed-center",
+      "lean_fragment": "    (∀ T : olairezStabilizer (olairezHull n),\n      T.val (olairezCenterPoint n) = olairezCenterPoint n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the element $(\\mathrm{id},-1)$ acts by $x\\mapsto 2c-x$",
+      "id": "central-reflection",
+      "lean_fragment": "      (∀ x : olairezPlane n,\n        ((E (1, olairezNegativeSign)).val x).val = (2 : ℝ) • olairezCenter n - x.val)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|G_n|=2n!$",
+      "id": "group-order",
+      "lean_fragment": "    Nat.card (olairezStabilizer (olairezHull n)) = 2 * Nat.factorial n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8a2167c77089c87669743145463daab03bf487ea",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition identifies the intrinsic hyperplane and specifies the entire stabilizer as the product of the permutation group on the paper’s labels and a two-element sign group. It records both vertex actions, the fixed center, central reflection and group order.",
+      "credit": "Colin Olairez posed Question 6.2 and proved the odd-case example. The fixed TrureTuring declarations OlairezQ62.sourceStabilizerEquiv and OlairezQ62.result supply the full formal classification. The archive credits Voskresenskii and Klyachko for the odd normalized model and D’Alì, Juhnke-Kubitzke and Koch for relevant regular-matroid results.",
+      "motivation": "Theorem 5.1 exhibits a particular unimodular affine symmetry for odd n. Question 6.2 asks which real affine bijections preserve the standard dihedral permutohedron across both parities.",
+      "statement": "For every integer $n\\ge 3$, let $\\rho=(1,2,\\ldots,n)$ and let $D_{2n}$ act on $\\mathbb{R}^n$ by the permutation matrices in Equation (2) of Olairez's paper. Put\n$$\nQ_n=\\operatorname{conv}(D_{2n}\\rho),\\qquad\nc=\\frac{n+1}{2}(1,\\ldots,1).\n$$\nWrite $[k]_n$ for the representative of $k$ modulo $n$ in $\\{1,\\ldots,n\\}$, and define the paper's rotation and reflection vertices by\n$$\n(r_j)_i=[i+j-1]_n,\\qquad f_j=2c-r_j\n\\quad (1\\le i,j\\le n).\n$$\nDetermine the full group $G_n$ of real affine bijections of the affine span of $Q_n$ that carry $Q_n$ onto itself, with composition as the group operation.\n\nShow that $\\operatorname{aff}(Q_n)=H_n$, where\n$$\nH_n=\\left\\{x\\in\\mathbb{R}^n:\\sum_{i=1}^n x_i=\\frac{n(n+1)}2\\right\\},\n$$\nand that the following classification holds. There is a group isomorphism\n$$\nS_n\\times\\{1,-1\\}\\;\\cong\\; G_n\n$$\nsending $(\\sigma,\\varepsilon)$ to the affine symmetry $T_{\\sigma,\\varepsilon}$ given on the two vertex families by\n$$\n\\begin{aligned}\nT_{\\sigma,\\varepsilon}(r_j)&=c+\\varepsilon(r_{\\sigma(j)}-c),\\\\\nT_{\\sigma,\\varepsilon}(f_j)&=c+\\varepsilon(f_{\\sigma(j)}-c).\n\\end{aligned}\n$$\nHere $\\{1,-1\\}$ has multiplication as its group operation. Every symmetry fixes $c$, the element $(\\mathrm{id},-1)$ acts by $x\\mapsto 2c-x$, and $|G_n|=2n!$.",
+      "title": "Olairez Question 6.2 on the affine symmetries of the dihedral permutohedron"
+    },
+    "zh": {
+      "contribution": "Lean 命题刻画内在仿射包，把完整稳定子群识别为原文标号的置换群与二元符号群的直积，并给出两族顶点上的作用、共同固定的中心、中心反射及群的阶。",
+      "credit": "Colin Olairez 提出问题 6.2，并证明奇数情形的特定对称。固定版本的 TrureTuring 声明 OlairezQ62.sourceStabilizerEquiv 和 OlairezQ62.result 给出完整的形式化分类。档案另记载 Voskresenskii 与 Klyachko 的奇数归一化模型，以及 D’Alì、Juhnke-Kubitzke 与 Koch 的相关正则拟阵成果。",
+      "motivation": "Olairez 的定理 5.1 给出了奇数情形下一个特定的幺模仿射对称。问题 6.2 要求对奇偶两种情形确定标准二面体置换多面体的全部实仿射对称。",
+      "statement": "对每个整数 $n\\ge 3$，取基点 $\\rho=(1,2,\\ldots,n)$，令二面体群 $D_{2n}$ 按 Olairez 论文公式 (2) 中的置换矩阵作用于 $\\mathbb{R}^n$。记\n$$\nQ_n=\\operatorname{conv}(D_{2n}\\rho),\\qquad\nc=\\frac{n+1}{2}(1,\\ldots,1).\n$$\n以 $[k]_n$ 表示整数 $k$ 模 $n$ 在 $\\{1,\\ldots,n\\}$ 中的代表元，按原文定义旋转顶点和反射顶点\n$$\n(r_j)_i=[i+j-1]_n,\\qquad f_j=2c-r_j\n\\quad (1\\le i,j\\le n).\n$$\n确定 $Q_n$ 的完整实仿射对称群 $G_n$，即其仿射包上将 $Q_n$ 映到自身的全部实仿射双射所构成的群，群运算为映射复合。\n\n证明 $\\operatorname{aff}(Q_n)=H_n$，其中\n$$\nH_n=\\left\\{x\\in\\mathbb{R}^n:\\sum_{i=1}^n x_i=\\frac{n(n+1)}2\\right\\},\n$$\n并证明如下分类成立。存在群同构\n$$\nS_n\\times\\{1,-1\\}\\;\\cong\\; G_n,\n$$\n将 $(\\sigma,\\varepsilon)$ 对应到仿射对称变换 $T_{\\sigma,\\varepsilon}$，其在两族顶点上的作用为\n$$\n\\begin{aligned}\nT_{\\sigma,\\varepsilon}(r_j)&=c+\\varepsilon(r_{\\sigma(j)}-c),\\\\\nT_{\\sigma,\\varepsilon}(f_j)&=c+\\varepsilon(f_{\\sigma(j)}-c).\n\\end{aligned}\n$$\n这里 $\\{1,-1\\}$ 的群运算是乘法。所有对称变换都固定 $c$，元素 $(\\mathrm{id},-1)$ 对应中心反射 $x\\mapsto 2c-x$，且 $|G_n|=2n!$。",
+      "title": "Olairez 问题 6.2：二面体置换多面体的完整仿射对称群"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082847-700C-olairez-dihedral-permutohedron-affine-symmetries",
+  "review_scope": {
+    "boundary_cases": "The lower bound includes n = 3 and the first even case n = 4. Both generator formulas remain valid when one of the constants reduces to zero modulo n. No parity hypothesis occurs in the target.",
+    "correspondence": {
+      "conclusion": "The affine span is the coordinate-sum hyperplane. The full setwise stabilizer is multiplicatively isomorphic to S_n × C₂ with the specified common permutation and sign on both vertex families. It fixes the center, realizes the central reflection and has order 2n!.",
+      "correspondence": "The target builds the original convex hull before passing to its affine span. It matches every source label with a one-based natural representative of ZMod n and realizes the full classification with a MulEquiv carrying the stated actions.",
+      "definitions": "Use the Eq. (2) generator matrices and their inverse-index action on the coordinate column (1,…,n). Definition 3.1 gives the hull, Eq. (5) the rotations, and Eq. (7) their paired antipodes about the Proposition 3.2 centroid.",
+      "hypotheses": "The parameter ranges over all natural n ≥ 3, with the standard basepoint and both parities. The maps are real affine bijections of the intrinsic affine hull.",
+      "reviewer": "site-review-8b6CFNuC9HZMXr5fxrAngQ2H7wfKIwQWS_Pb6ei7aNs",
+      "scope": "Question 6.2 asks the full group for the standard orbit hull. Questions 6.1, 6.3 and 6.4 concern Ehrhart data, changed basepoints and volume methods, respectively. The lattice condition belongs to the particular result in §5.",
+      "source_statement": "Colin Olairez asks “What is the full group of affine symmetries for the dihedral permutohedron?” in arXiv:2610.28672v2, §6, Question 6.2, printed and PDF p. 21."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its definitions use the cyclic residue type, real convex hulls, affine spaces, permutation and subgroup operations. The fixed TrureTuring classification is independent evidence used in the separate candidate solution.",
+    "domains": "The paper’s real coordinate space is ZMod n → ℝ after relabeling. The raw hull lies in this ambient space, and the group acts on points of the affine hyperplane as a real affine torsor.",
+    "nonvacuity": "For every admissible n the generating subgroup contains the identity, so the orbit contains the basepoint. The label subtype has n elements, the sign subgroup contains both signs and the identity affine bijection stabilizes the hull.",
+    "preparer": "site-publication-8a2167c77089c87669743145463daab03bf487ea",
+    "reviewer": "site-review-8b6CFNuC9HZMXr5fxrAngQ2H7wfKIwQWS_Pb6ei7aNs",
+    "source_sha256": "8c0592cbbccdc86048af65cea515fc437bed558ca9ae3314c65dd6fcb435c8c6",
+    "target_digest": "d7576c3799a0893e5abf642977139aa9f1e1d900ae4cfad96c4e937fcf7c8b87"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Olairez"
+    ],
+    "locator": "§6, Question 6.2, printed and PDF p. 21: “What is the full group of affine symmetries for the dihedral permutohedron?” Definition 3.1 (p. 3), Equation (2) (p. 2), Equation (5) (p. 4), Proposition 3.1 (pp. 4–5), Proposition 3.2 (pp. 5–6), and Equation (7) (p. 6) fix the objects.",
+    "path": "README.md",
+    "prior_credit": "Colin Olairez states Question 6.2 among the unanswered future questions in §6. Theorem 5.1 establishes a particular unimodular affine symmetry for odd n. The cited fixed TrureTuring declarations source_coordinate_conjugacy, sourceStabilizerEquiv and result establish the classification for the literal standard-basepoint orbit for all n ≥ 3, including its group structure and action on the paper's labeled vertices. The fixed archive records Voskresenskii–Klyachko's odd-dimensional normalized del Pezzo model and D’Alì–Juhnke-Kubitzke–Koch's regular-matroid results as relevant antecedents for the normalized classification.",
+    "revision": "8a2167c77089c87669743145463daab03bf487ea",
+    "sha256": "8c0592cbbccdc86048af65cea515fc437bed558ca9ae3314c65dd6fcb435c8c6"
+  },
+  "source_digest": "8c0592cbbccdc86048af65cea515fc437bed558ca9ae3314c65dd6fcb435c8c6",
+  "sources": {
+    "README.md": {
+      "sha256": "8c0592cbbccdc86048af65cea515fc437bed558ca9ae3314c65dd6fcb435c8c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\nabbrev OlairezCoordinates (n : ℕ) := ZMod n → ℝ\n\nnoncomputable def olairezLabel {n : ℕ} (i : ZMod n) : ℕ := (i - 1).val + 1\n\nnoncomputable def OlairezLabels (n : ℕ) := {a : ℕ // 1 ≤ a ∧ a ≤ n}\n\nnoncomputable def olairezReflection {n : ℕ} (a : ZMod n) : Equiv.Perm (ZMod n) where\n  toFun i := a - i\n  invFun i := a - i\n  left_inv i := sub_sub_cancel a i\n  right_inv i := sub_sub_cancel a i\n\nnoncomputable def olairezS1 (n : ℕ) : Equiv.Perm (ZMod n) := olairezReflection 3\n\nnoncomputable def olairezS2 (n : ℕ) : Equiv.Perm (ZMod n) := olairezReflection 2\n\nnoncomputable def olairezGroup (n : ℕ) : Subgroup (Equiv.Perm (ZMod n)) :=\n  Subgroup.closure {olairezS1 n, olairezS2 n}\n\nnoncomputable def olairezAct {n : ℕ} (g : Equiv.Perm (ZMod n))\n    (x : OlairezCoordinates n) : OlairezCoordinates n :=\n  fun i => x (g.symm i)\n\nnoncomputable def olairezRho (n : ℕ) : OlairezCoordinates n :=\n  fun i => olairezLabel i\n\nnoncomputable def olairezCenter (n : ℕ) : OlairezCoordinates n :=\n  fun _ => ((n : ℝ) + 1) / 2\n\nnoncomputable def olairezR {n : ℕ} (j : ZMod n) : OlairezCoordinates n :=\n  fun i => olairezRho n (i + j - 1)\n\nnoncomputable def olairezF {n : ℕ} (j : ZMod n) : OlairezCoordinates n :=\n  fun i => (n : ℝ) + 1 - olairezR j i\n\nnoncomputable def olairezOrbit (n : ℕ) : Set (OlairezCoordinates n) :=\n  {x | ∃ g ∈ olairezGroup n, olairezAct g (olairezRho n) = x}\n\nnoncomputable def olairezQ (n : ℕ) : Set (OlairezCoordinates n) :=\n  convexHull ℝ (olairezOrbit n)\n\nnoncomputable def olairezSumZero (n : ℕ) [NeZero n] : Submodule ℝ (OlairezCoordinates n) where\n  carrier := {x | ∑ i, x i = 0}\n  zero_mem' := by simp\n  add_mem' := by\n    intro x y hx hy\n    change ∑ i, x i = 0 at hx\n    change ∑ i, y i = 0 at hy\n    change ∑ i, (x i + y i) = 0\n    rw [sum_add_distrib, hx, hy, add_zero]\n  smul_mem' := by\n    intro c x hx\n    change ∑ i, x i = 0 at hx\n    change ∑ i, c * x i = 0\n    rw [← mul_sum, hx, mul_zero]\n\nnoncomputable def olairezPlane (n : ℕ) [NeZero n] :\n    AffineSubspace ℝ (OlairezCoordinates n) :=\n  AffineSubspace.mk' (olairezCenter n) (olairezSumZero n)\n\nnoncomputable def olairezCenterPoint (n : ℕ) [NeZero n] : olairezPlane n :=\n  ⟨olairezCenter n, AffineSubspace.self_mem_mk' _ _⟩\n\ninstance (n : ℕ) [NeZero n] : Nonempty (olairezPlane n) :=\n  ⟨olairezCenterPoint n⟩\n\nnoncomputable def olairezHull (n : ℕ) [NeZero n] : Set (olairezPlane n) :=\n  (olairezPlane n).subtype ⁻¹' olairezQ n\n\n/-- Real affine bijections preserving the indicated subset, with composition. -/\nnoncomputable def olairezStabilizer {P V : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P]\n    (s : Set P) : Subgroup (P ≃ᵃ[ℝ] P) where\n  carrier := {f | f '' s = s}\n  one_mem' := Set.image_id s\n  mul_mem' {f g} hf hg := by\n    change f '' s = s at hf\n    change g '' s = s at hg\n    change (f ∘ g) '' s = s\n    calc\n      (f ∘ g) '' s = f '' (g '' s) := (Set.image_image (⇑f) (⇑g) s).symm\n      _ = s := by rw [hg, hf]\n  inv_mem' {f} hf := by\n    change f '' s = s at hf\n    change f.symm '' s = s\n    calc\n      f.symm '' s = f.symm '' (f '' s) := congrArg _ hf.symm\n      _ = s := by\n        rw [Set.image_image]\n        simp\n\n/-- The two real unit scalars with square one. -/\nnoncomputable def OlairezSigns : Subgroup ℝˣ := (powMonoidHom 2 : ℝˣ →* ℝˣ).ker\n\nnoncomputable def olairezSignScalar (e : OlairezSigns) : ℝ := ((e : ℝˣ) : ℝ)\n\nnoncomputable def olairezNegativeSign : OlairezSigns := ⟨-1, by\n  change (-1 : ℝˣ) ^ 2 = 1\n  apply Units.ext\n  norm_num⟩\n\n/-- Question 6.2 for the intrinsic affine hull of the original dihedral orbit. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 3 ≤ n),\n    letI : NeZero n := ⟨by omega⟩\n    affineSpan ℝ (olairezQ n) = olairezPlane n ∧\n    (∀ x : OlairezCoordinates n,\n      x ∈ olairezPlane n ↔ ∑ i, x i = (n : ℝ) * ((n : ℝ) + 1) / 2) ∧\n    (∃ E : (Equiv.Perm (OlairezLabels n) × OlairezSigns) ≃*\n        olairezStabilizer (olairezHull n),\n      (∀ (g : Equiv.Perm (OlairezLabels n) × OlairezSigns) (a : OlairezLabels n),\n        ∃ x y : olairezPlane n,\n          x.val = olairezR (a.val : ZMod n) ∧\n          y.val = olairezF (a.val : ZMod n) ∧\n          ((E g).val x).val = olairezCenter n +\n            olairezSignScalar g.2 • (olairezR ((g.1 a).val : ZMod n) - olairezCenter n) ∧\n          ((E g).val y).val = olairezCenter n +\n            olairezSignScalar g.2 • (olairezF ((g.1 a).val : ZMod n) - olairezCenter n)) ∧\n      (∀ x : olairezPlane n,\n        ((E (1, olairezNegativeSign)).val x).val = (2 : ℝ) • olairezCenter n - x.val)) ∧\n    (∀ T : olairezStabilizer (olairezHull n),\n      T.val (olairezCenterPoint n) = olairezCenterPoint n) ∧\n    Nat.card (olairezStabilizer (olairezHull n)) = 2 * Nat.factorial n\n",
+    "state": "preparing",
+    "target_digest": "d7576c3799a0893e5abf642977139aa9f1e1d900ae4cfad96c4e937fcf7c8b87"
+  },
+  "target_id": "proposition"
+}
